@@ -1,0 +1,134 @@
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.navbar-logo h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-toggle-btn {
+  padding: 10px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: #e5e7eb;
+}
+
+.navbar-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-add-btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+.navbar-add-btn span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Dark Theme */
+.app.dark-theme .navbar {
+  background: #1f2937;
+  border-bottom-color: #374151;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.app.dark-theme .navbar-logo h2 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .theme-toggle-btn {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.app.dark-theme .theme-toggle-btn:hover {
+  background: #4b5563;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 4%;
+  }
+
+  .navbar-logo h2 {
+    font-size: 18px;
+  }
+
+  .navbar-actions {
+    gap: 7px;
+  }
+
+  .theme-toggle-btn {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .navbar-add-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-logo {
+    gap: 6px;
+  }
+
+  .logo-icon {
+    font-size: 22px;
+  }
+
+  .navbar-logo h2 {
+    font-size: 15px;
+  }
+}

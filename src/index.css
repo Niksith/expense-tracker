@@ -1,13 +1,164 @@
 
-/* Theme-aware browser controls */
-body {
-  transition: background 0.3s ease, color 0.3s ease;
+/* =================================
+   GLOBAL DESIGN SYSTEM
+================================= */
+
+:root {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Brand colours */
+  --accent-blue: #64D8F0;
+  --accent-blue-hover: #48C5DF;
+  --accent-green: #A3E635;
+  --accent-purple: #A78BFA;
+
+  /* Status colours */
+  --success: #22C55E;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 84px;
+
+  /* Rounded corners */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
 }
+
+/* =================================
+   DARK THEME
+================================= */
 
 .app.dark-theme {
   color-scheme: dark;
+
+  --app-bg: #0D1726;
+  --sidebar-bg: #111B2B;
+  --topbar-bg: #111B2B;
+  --card-bg: #1A2739;
+  --input-bg: #1A2739;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+
+  --border-color: #253247;
+  --hover-bg: rgba(148, 163, 184, 0.08);
+
+  --surface-secondary: #172438;
+  --accent-tab-glow: rgba(100, 216, 240, 0.35);
 }
+
+/* =================================
+   LIGHT THEME
+================================= */
 
 .app.light-theme {
   color-scheme: light;
+
+  --app-bg: #F5F7FB;
+  --sidebar-bg: #FFFFFF;
+  --topbar-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --input-bg: #F8FAFC;
+
+  --text-primary: #172033;
+  --text-secondary: #64748B;
+
+  --border-color: #E2E8F0;
+  --hover-bg: rgba(15, 23, 42, 0.05);
+
+  --surface-secondary: #F1F5F9;
+  --accent-tab-glow: rgba(37, 173, 210, 0.25);
+}
+
+/* =================================
+   GLOBAL RESET
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--app-bg, #0D1726);
+  color: var(--text-primary, #F1F5F9);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+/* =================================
+   GLOBAL SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #64748B66;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B99;
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

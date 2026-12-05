@@ -1,0 +1,181 @@
+
+/* ==============================
+   APPLICATION LAYOUT
+============================== */
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  background: var(--app-bg, #0D1726);
+  color: var(--text-primary, #F1F5F9);
+}
+
+/* ==============================
+   MAIN CONTENT AREA
+============================== */
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   PAGE CONTENT
+============================== */
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  padding: 30px 32px;
+  overflow-y: auto;
+  animation: pageFadeIn 0.35s ease;
+}
+
+/* ==============================
+   PAGE TRANSITION
+============================== */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   COLLAPSED SIDEBAR
+============================== */
+
+.layout-collapsed .app-main {
+  min-width: 0;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+  .page-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-content {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-content {
+    padding: 16px 12px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-content {
+    animation: none;
+  }
+}
+
+
+/* Mobile navigation header */
+
+.mobile-menu-bar {
+  display: none;
+  align-items: center;
+  gap: 13px;
+  min-height: 58px;
+  padding: 10px 16px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-menu-bar > span {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.mobile-menu-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+  color: var(--accent-blue);
+  background: var(--surface-secondary);
+}
+
+/* Background overlay */
+
+.mobile-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-bar {
+    display: flex;
+  }
+
+  .mobile-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.55);
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    animation: overlayFadeIn 0.25s ease;
+  }
+
+  .app-main {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-toggle,
+  .mobile-sidebar-overlay {
+    animation: none;
+    transition: none;
+  }
+}

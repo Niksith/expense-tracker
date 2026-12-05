@@ -1,0 +1,99 @@
+
+.dashboard-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px 0;
+  padding: 6px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+}
+
+.dashboard-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.dashboard-tab:hover {
+  color: var(--text-primary);
+  background: var(--hover-bg);
+}
+
+.dashboard-tab.active {
+  color: var(--accent-blue);
+  background: var(--card-bg);
+  font-weight: 650;
+}
+
+.dashboard-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent-blue);
+  border-radius: 5px;
+  box-shadow: 0 0 9px var(--accent-tab-glow);
+}
+
+.dashboard-tab:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-tabs {
+    width: 100%;
+    gap: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+
+  .dashboard-tab {
+    flex: 1;
+    gap: 5px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .dashboard-tab svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard-tab {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 48px;
+    padding: 5px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-tab {
+    transition: none;
+  }
+}

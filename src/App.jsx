@@ -1,14 +1,11 @@
 
 import React, { useMemo, useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/Navbar";
+import AppLayout from "./components/layout/AppLayout";
+import Dashboard from "./pages/Dashboard";
+
 import ExpenseForm from "./components/ExpenseForm";
-import ExpenseTable from "./components/ExpenseTable";
-import EmptyState from "./components/EmptyState";
-import Analytics from "./components/Analytics";
-import ExpenseFilters from "./components/ExpenseFilters";
-import Budget from "./components/Budget";
-
 import useLocalStorage from "./hooks/useLocalStorage";
 
 import "./App.css";
@@ -24,7 +21,19 @@ const DEFAULT_CATEGORIES = [
   "Other",
 ];
 
+function PlaceholderPage({ title }) {
+  return (
+    <section className="welcome-section">
+      <div>
+        <h1>{title}</h1>
+        <p>This section will be available soon.</p>
+      </div>
+    </section>
+  );
+}
+
 function App() {
+  // Existing LocalStorage data
   const [expenses, setExpenses] = useLocalStorage("expenses", []);
 
   const [categories] = useLocalStorage(
@@ -34,9 +43,12 @@ function App() {
 
   const [theme, setTheme] = useLocalStorage("theme", "light");
 
-  // Save the monthly budget in local storage.
-  const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
+  const [budget, setBudget] = useLocalStorage(
+    "monthlyBudget",
+    0
+  );
 
+  // Expense form
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Search and filter states
@@ -46,6 +58,7 @@ function App() {
   const [endDate, setEndDate] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
+  // Add expense
   const handleAddExpense = (newExpense) => {
     setExpenses((previousExpenses) => [
       ...previousExpenses,
@@ -53,19 +66,21 @@ function App() {
     ]);
   };
 
+  // Delete expense
   const handleDeleteExpense = (id) => {
     setExpenses((previousExpenses) =>
       previousExpenses.filter((expense) => expense.id !== id)
     );
   };
 
+  // Toggle theme
   const handleToggleTheme = () => {
     setTheme((previousTheme) =>
       previousTheme === "light" ? "dark" : "light"
     );
   };
 
-  // Apply search, category and date filters.
+  // Filter and sort expenses
   const filteredExpenses = useMemo(() => {
     const search = searchTerm.trim().toLowerCase();
 
@@ -126,92 +141,72 @@ function App() {
     sortBy,
   ]);
 
-  const totalExpenses = expenses.reduce(
-    (total, expense) => total + Number(expense.amount),
-    0
-  );
-
-  const formatTotal = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(totalExpenses);
-
   return (
     <div className={`app ${theme}-theme`}>
-      <Navbar
-        onAddExpense={() => setIsFormOpen(true)}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-      />
-
-      <main className="main-content">
-        <section className="welcome-section">
-          <div>
-            <h1>My Dashboard</h1>
-            <p>Track your spending and manage your money wisely.</p>
-          </div>
-        </section>
-
-        <section className="summary-card">
-          <div className="summary-icon">💰</div>
-
-          <div>
-            <p className="summary-label">Total Expenses</p>
-            <h2>{formatTotal}</h2>
-            <span>{expenses.length} transactions recorded</span>
-          </div>
-        </section>
-
-        {/* Monthly budget management */}
-        <Budget
-          budget={Number(budget) || 0}
-          setBudget={setBudget}
-          expenses={expenses}
-        />
-
-        {expenses.length > 0 && (
-          <>
-            <Analytics expenses={expenses} />
-
-            <ExpenseFilters
-              categories={categories}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <AppLayout
               searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-              startDate={startDate}
-              setStartDate={setStartDate}
-              endDate={endDate}
-              setEndDate={setEndDate}
-              sortBy={sortBy}
-              setSortBy={setSortBy}
+              onSearchChange={setSearchTerm}
+              onAddExpense={() => setIsFormOpen(true)}
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
             />
-
-            <p className="filtered-expense-count">
-              Showing {filteredExpenses.length} of {expenses.length} expenses
-            </p>
-
-            {filteredExpenses.length > 0 ? (
-              <ExpenseTable
-                expenses={filteredExpenses}
+          }
+        >
+          <Route
+            index
+            element={
+              <Dashboard
+                expenses={expenses}
+                categories={categories}
+                budget={budget}
+                setBudget={setBudget}
+                filteredExpenses={filteredExpenses}
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                startDate={startDate}
+                setStartDate={setStartDate}
+                endDate={endDate}
+                setEndDate={setEndDate}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
                 onDeleteExpense={handleDeleteExpense}
+                onAddExpense={() => setIsFormOpen(true)}
               />
-            ) : (
-              <div className="no-filter-results">
-                <h3>No matching expenses found</h3>
-                <p>Try changing your search or filter settings.</p>
-              </div>
-            )}
-          </>
-        )}
-
-        {expenses.length === 0 && (
-          <EmptyState
-            onAddExpense={() => setIsFormOpen(true)}
+            }
           />
-        )}
-      </main>
+
+          <Route
+            path="expenses"
+            element={<PlaceholderPage title="Transactions" />}
+          />
+
+          <Route
+            path="analytics"
+            element={<PlaceholderPage title="Analytics" />}
+          />
+
+          <Route
+            path="budget"
+            element={<PlaceholderPage title="Budget" />}
+          />
+
+          <Route
+            path="categories"
+            element={<PlaceholderPage title="Categories" />}
+          />
+
+          <Route
+            path="settings"
+            element={<PlaceholderPage title="Settings" />}
+          />
+        </Route>
+      </Routes>
 
       <ExpenseForm
         isOpen={isFormOpen}

@@ -1,0 +1,130 @@
+
+.expense-filters {
+  margin-top: 28px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.filters-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filters-heading h2 {
+  color: #1f2937;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.filters-heading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.clear-filters-btn {
+  padding: 9px 14px;
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  background: transparent;
+  color: #6366f1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.filter-group label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #6366f1;
+}
+
+/* Dark theme */
+
+.app.dark-theme .expense-filters {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: none;
+}
+
+.app.dark-theme .filters-heading h2 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .filters-heading p,
+.app.dark-theme .filter-group label {
+  color: #9ca3af;
+}
+
+.app.dark-theme .filter-group input,
+.app.dark-theme .filter-group select {
+  background: #111827;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .expense-filters {
+    padding: 16px;
+  }
+
+  .filters-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+}

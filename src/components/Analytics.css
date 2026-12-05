@@ -1,0 +1,153 @@
+
+.analytics-section {
+  margin-top: 32px;
+  width: 100%;
+}
+
+.analytics-heading {
+  margin-bottom: 20px;
+}
+
+.analytics-heading h2 {
+  font-size: 22px;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.analytics-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.analytics-stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+}
+
+.analytics-stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.analytics-stat-card h3 {
+  color: #1f2937;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.analytics-stat-card small {
+  display: block;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.analytics-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.analytics-chart-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.analytics-chart-card h3 {
+  color: #1f2937;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.analytics-empty {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.analytics-empty span {
+  font-size: 40px;
+}
+
+.analytics-empty h3 {
+  margin: 14px 0 8px;
+  color: #1f2937;
+}
+
+.analytics-empty p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Dark theme */
+
+.app.dark-theme .analytics-heading h2,
+.app.dark-theme .analytics-stat-card h3,
+.app.dark-theme .analytics-chart-card h3,
+.app.dark-theme .analytics-empty h3 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .analytics-heading p,
+.app.dark-theme .analytics-stat-card span,
+.app.dark-theme .analytics-stat-card small,
+.app.dark-theme .analytics-empty p {
+  color: #9ca3af;
+}
+
+.app.dark-theme .analytics-stat-card,
+.app.dark-theme .analytics-chart-card,
+.app.dark-theme .analytics-empty {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app.dark-theme .analytics-stat-card,
+.app.dark-theme .analytics-chart-card {
+  box-shadow: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .analytics-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .analytics-stat-card {
+    padding: 16px;
+  }
+
+  .analytics-chart-card {
+    padding: 14px;
+  }
+
+  .analytics-stat-card h3 {
+    font-size: 19px;
+  }
+}

@@ -138,3 +138,52 @@
     font-size: 22px;
   }
 }
+
+/* Search and filter results */
+
+.filtered-expense-count {
+  margin: 18px 0 12px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.no-filter-results {
+  margin-top: 12px;
+  padding: 35px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.no-filter-results h3 {
+  color: #1f2937;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.no-filter-results p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Dark theme */
+
+.app.dark-theme .filtered-expense-count {
+  color: #9ca3af;
+}
+
+.app.dark-theme .no-filter-results {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app.dark-theme .no-filter-results h3 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .no-filter-results p {
+  color: #9ca3af;
+}
+

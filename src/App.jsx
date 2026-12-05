@@ -1,10 +1,13 @@
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import ExpenseForm from "./components/ExpenseForm";
 import ExpenseTable from "./components/ExpenseTable";
 import EmptyState from "./components/EmptyState";
+import Analytics from "./components/Analytics";
+import ExpenseFilters from "./components/ExpenseFilters";
+import Budget from "./components/Budget";
 
 import useLocalStorage from "./hooks/useLocalStorage";
 
@@ -23,13 +26,25 @@ const DEFAULT_CATEGORIES = [
 
 function App() {
   const [expenses, setExpenses] = useLocalStorage("expenses", []);
+
   const [categories] = useLocalStorage(
     "categories",
     DEFAULT_CATEGORIES
   );
 
   const [theme, setTheme] = useLocalStorage("theme", "light");
+
+  // Save the monthly budget in local storage.
+  const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
+
   const [isFormOpen, setIsFormOpen] = useState(false);
+
+  // Search and filter states
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
 
   const handleAddExpense = (newExpense) => {
     setExpenses((previousExpenses) => [
@@ -49,6 +64,67 @@ function App() {
       previousTheme === "light" ? "dark" : "light"
     );
   };
+
+  // Apply search, category and date filters.
+  const filteredExpenses = useMemo(() => {
+    const search = searchTerm.trim().toLowerCase();
+
+    const result = expenses.filter((expense) => {
+      const matchesSearch =
+        !search ||
+        (expense.category || "").toLowerCase().includes(search) ||
+        (expense.note || "").toLowerCase().includes(search);
+
+      const matchesCategory =
+        selectedCategory === "All" ||
+        expense.category === selectedCategory;
+
+      const matchesStartDate =
+        !startDate || expense.date >= startDate;
+
+      const matchesEndDate =
+        !endDate || expense.date <= endDate;
+
+      return (
+        matchesSearch &&
+        matchesCategory &&
+        matchesStartDate &&
+        matchesEndDate
+      );
+    });
+
+    switch (sortBy) {
+      case "oldest":
+        result.sort((a, b) => a.date.localeCompare(b.date));
+        break;
+
+      case "highest":
+        result.sort(
+          (a, b) => Number(b.amount) - Number(a.amount)
+        );
+        break;
+
+      case "lowest":
+        result.sort(
+          (a, b) => Number(a.amount) - Number(b.amount)
+        );
+        break;
+
+      case "newest":
+      default:
+        result.sort((a, b) => b.date.localeCompare(a.date));
+        break;
+    }
+
+    return result;
+  }, [
+    expenses,
+    searchTerm,
+    selectedCategory,
+    startDate,
+    endDate,
+    sortBy,
+  ]);
 
   const totalExpenses = expenses.reduce(
     (total, expense) => total + Number(expense.amount),
@@ -87,12 +163,52 @@ function App() {
           </div>
         </section>
 
-        {expenses.length === 0 ? (
-          <EmptyState onAddExpense={() => setIsFormOpen(true)} />
-        ) : (
-          <ExpenseTable
-            expenses={expenses}
-            onDeleteExpense={handleDeleteExpense}
+        {/* Monthly budget management */}
+        <Budget
+          budget={Number(budget) || 0}
+          setBudget={setBudget}
+          expenses={expenses}
+        />
+
+        {expenses.length > 0 && (
+          <>
+            <Analytics expenses={expenses} />
+
+            <ExpenseFilters
+              categories={categories}
+              searchTerm={searchTerm}
+              setSearchTerm={setSearchTerm}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              startDate={startDate}
+              setStartDate={setStartDate}
+              endDate={endDate}
+              setEndDate={setEndDate}
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+            />
+
+            <p className="filtered-expense-count">
+              Showing {filteredExpenses.length} of {expenses.length} expenses
+            </p>
+
+            {filteredExpenses.length > 0 ? (
+              <ExpenseTable
+                expenses={filteredExpenses}
+                onDeleteExpense={handleDeleteExpense}
+              />
+            ) : (
+              <div className="no-filter-results">
+                <h3>No matching expenses found</h3>
+                <p>Try changing your search or filter settings.</p>
+              </div>
+            )}
+          </>
+        )}
+
+        {expenses.length === 0 && (
+          <EmptyState
+            onAddExpense={() => setIsFormOpen(true)}
           />
         )}
       </main>

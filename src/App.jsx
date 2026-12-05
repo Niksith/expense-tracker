@@ -3,7 +3,13 @@ import React, { useMemo, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
+
 import Dashboard from "./pages/Dashboard";
+import Transactions from "./pages/Transactions";
+import AnalyticsPage from "./pages/AnalyticsPage";
+import BudgetPage from "./pages/BudgetPage";
+import CategoriesPage from "./pages/CategoriesPage";
+import SettingsPage from "./pages/SettingsPage";
 
 import ExpenseForm from "./components/ExpenseForm";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -21,19 +27,7 @@ const DEFAULT_CATEGORIES = [
   "Other",
 ];
 
-function PlaceholderPage({ title }) {
-  return (
-    <section className="welcome-section">
-      <div>
-        <h1>{title}</h1>
-        <p>This section will be available soon.</p>
-      </div>
-    </section>
-  );
-}
-
 function App() {
-  // Existing LocalStorage data
   const [expenses, setExpenses] = useLocalStorage("expenses", []);
 
   const [categories] = useLocalStorage(
@@ -42,23 +36,15 @@ function App() {
   );
 
   const [theme, setTheme] = useLocalStorage("theme", "light");
+  const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
 
-  const [budget, setBudget] = useLocalStorage(
-    "monthlyBudget",
-    0
-  );
-
-  // Expense form
   const [isFormOpen, setIsFormOpen] = useState(false);
-
-  // Search and filter states
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
-  // Add expense
   const handleAddExpense = (newExpense) => {
     setExpenses((previousExpenses) => [
       ...previousExpenses,
@@ -66,21 +52,18 @@ function App() {
     ]);
   };
 
-  // Delete expense
   const handleDeleteExpense = (id) => {
     setExpenses((previousExpenses) =>
       previousExpenses.filter((expense) => expense.id !== id)
     );
   };
 
-  // Toggle theme
   const handleToggleTheme = () => {
     setTheme((previousTheme) =>
       previousTheme === "light" ? "dark" : "light"
     );
   };
 
-  // Filter and sort expenses
   const filteredExpenses = useMemo(() => {
     const search = searchTerm.trim().toLowerCase();
 
@@ -183,27 +166,68 @@ function App() {
 
           <Route
             path="expenses"
-            element={<PlaceholderPage title="Transactions" />}
+            element={
+              <Transactions
+                expenses={expenses}
+                categories={categories}
+                filteredExpenses={filteredExpenses}
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                startDate={startDate}
+                setStartDate={setStartDate}
+                endDate={endDate}
+                setEndDate={setEndDate}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+                onDeleteExpense={handleDeleteExpense}
+                onAddExpense={() => setIsFormOpen(true)}
+              />
+            }
           />
 
           <Route
             path="analytics"
-            element={<PlaceholderPage title="Analytics" />}
+            element={
+              <AnalyticsPage
+                expenses={expenses}
+                onAddExpense={() => setIsFormOpen(true)}
+              />
+            }
           />
 
           <Route
             path="budget"
-            element={<PlaceholderPage title="Budget" />}
+            element={
+              <BudgetPage
+                budget={budget}
+                setBudget={setBudget}
+                expenses={expenses}
+              />
+            }
           />
 
           <Route
             path="categories"
-            element={<PlaceholderPage title="Categories" />}
+            element={
+              <CategoriesPage
+                categories={categories}
+                expenses={expenses}
+              />
+            }
           />
 
           <Route
             path="settings"
-            element={<PlaceholderPage title="Settings" />}
+            element={
+              <SettingsPage
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+                expenses={expenses}
+                categories={categories}
+              />
+            }
           />
         </Route>
       </Routes>

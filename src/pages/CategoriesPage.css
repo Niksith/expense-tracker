@@ -1,0 +1,246 @@
+
+/* Categories page */
+
+.categories-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  animation: categoriesPageEnter 0.35s ease;
+}
+
+/* Summary cards */
+
+.categories-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.category-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+  padding: 23px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.category-summary-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(100, 216, 240, 0.35);
+}
+
+.category-summary-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-blue);
+  background: rgba(100, 216, 240, 0.12);
+  border-radius: 13px;
+}
+
+.category-summary-card span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.category-summary-card h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Category list */
+
+.category-list-section {
+  margin-top: 32px;
+}
+
+.category-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.category-section-heading h2 {
+  margin: 0 0 7px;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.category-section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Category grid */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.category-card {
+  min-width: 0;
+  padding: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.category-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.category-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-purple);
+  background: rgba(167, 139, 250, 0.12);
+  border-radius: 12px;
+}
+
+.category-percentage {
+  padding: 5px 9px;
+  color: var(--accent-green);
+  background: rgba(163, 230, 53, 0.1);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.category-card h3 {
+  margin: 0 0 9px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.category-card > strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.category-card > p {
+  margin: 7px 0 16px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* Category progress bar */
+
+.category-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: var(--surface-secondary);
+  border-radius: 10px;
+}
+
+.category-progress-fill {
+  height: 100%;
+  background: var(--accent-purple);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+/* Entrance animation */
+
+@keyframes categoriesPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .categories-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .category-card {
+    padding: 19px;
+  }
+
+  .category-section-heading h2 {
+    font-size: 18px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .categories-page {
+    animation: none;
+  }
+
+  .category-summary-card,
+  .category-card,
+  .category-progress-fill {
+    transition: none;
+  }
+
+  .category-summary-card:hover,
+  .category-card:hover {
+    transform: none;
+  }
+}

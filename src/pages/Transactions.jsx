@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import ExpenseTable from "../components/ExpenseTable";
@@ -19,6 +20,8 @@ function Transactions({
   sortBy,
   setSortBy,
   onDeleteExpense,
+  onEditExpense,
+  onDuplicateExpense,
   onAddExpense,
 }) {
   return (
@@ -69,6 +72,8 @@ function Transactions({
         <ExpenseTable
           expenses={filteredExpenses}
           onDeleteExpense={onDeleteExpense}
+          onEditExpense={onEditExpense}
+          onDuplicateExpense={onDuplicateExpense}
         />
       ) : expenses.length === 0 ? (
         <EmptyState onAddExpense={onAddExpense} />

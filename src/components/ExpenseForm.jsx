@@ -1,8 +1,15 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./ExpenseForm.css";
 
-function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
+function ExpenseForm({
+  isOpen,
+  onClose,
+  onAddExpense,
+  onUpdateExpense,
+  categories = [],
+  expenseToEdit = null,
+}) {
   const getTodayDate = () => {
     const today = new Date();
     today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -15,12 +22,38 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
 
+  const isEditMode = Boolean(expenseToEdit);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    if (expenseToEdit) {
+      setAmount(String(expenseToEdit.amount ?? ""));
+      setCategory(expenseToEdit.category ?? "");
+      setDate(expenseToEdit.date ?? getTodayDate());
+      setNote(expenseToEdit.note ?? "");
+    } else {
+      setAmount("");
+      setCategory("");
+      setDate(getTodayDate());
+      setNote("");
+    }
+
+    setError("");
+  }, [isOpen, expenseToEdit]);
+
   if (!isOpen) return null;
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!amount || Number(amount) <= 0 || !Number.isFinite(Number(amount))) {
+    const numericAmount = Number(amount);
+
+    if (
+      !amount.trim() ||
+      !Number.isFinite(numericAmount) ||
+      numericAmount <= 0
+    ) {
       setError("Please enter a valid amount greater than zero.");
       return;
     }
@@ -35,15 +68,24 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
       return;
     }
 
-    const newExpense = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-      amount: Number(amount),
+    const expenseData = {
+      amount: numericAmount,
       category,
       date,
       note: note.trim(),
     };
 
-    onAddExpense(newExpense);
+    if (isEditMode) {
+      onUpdateExpense?.({
+        ...expenseToEdit,
+        ...expenseData,
+      });
+    } else {
+      onAddExpense({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+        ...expenseData,
+      });
+    }
 
     setAmount("");
     setCategory("");
@@ -68,7 +110,10 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="expense-form-header">
-          <h2 id="expense-form-title">Add New Expense</h2>
+          <h2 id="expense-form-title">
+            {isEditMode ? "Edit Expense" : "Add New Expense"}
+          </h2>
+
           <button
             type="button"
             className="expense-close-btn"
@@ -109,6 +154,7 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
               required
             >
               <option value="">Select a category</option>
+
               {categories.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -123,7 +169,10 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
               id="expense-date"
               type="date"
               value={date}
-              onChange={(event) => setDate(event.target.value)}
+              onChange={(event) => {
+                setDate(event.target.value);
+                setError("");
+              }}
               required
             />
           </div>
@@ -134,7 +183,10 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
               id="expense-note"
               placeholder="What was this expense for?"
               value={note}
-              onChange={(event) => setNote(event.target.value)}
+              onChange={(event) => {
+                setNote(event.target.value);
+                setError("");
+              }}
               rows="3"
             />
           </div>
@@ -151,7 +203,7 @@ function ExpenseForm({ isOpen, onClose, onAddExpense, categories }) {
             </button>
 
             <button type="submit" className="save-expense-btn">
-              Save Expense
+              {isEditMode ? "Update Expense" : "Save Expense"}
             </button>
           </div>
         </form>

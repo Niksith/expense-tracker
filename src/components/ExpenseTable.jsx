@@ -2,7 +2,12 @@
 import React from "react";
 import "./ExpenseTable.css";
 
-function ExpenseTable({ expenses, onDeleteExpense }) {
+function ExpenseTable({
+  expenses,
+  onDeleteExpense,
+  onEditExpense,
+  onDuplicateExpense,
+}) {
   const sortedExpenses = [...expenses].sort((a, b) => {
     return b.date.localeCompare(a.date);
   });
@@ -24,7 +29,7 @@ function ExpenseTable({ expenses, onDeleteExpense }) {
   };
 
   const getCategoryClass = (category) => {
-    return category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return (category || "other").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   };
 
   const handleDelete = (id) => {
@@ -35,6 +40,10 @@ function ExpenseTable({ expenses, onDeleteExpense }) {
     if (confirmed) {
       onDeleteExpense(id);
     }
+  };
+
+  const handleDuplicate = (expense) => {
+    onDuplicateExpense?.(expense);
   };
 
   if (expenses.length === 0) {
@@ -84,15 +93,37 @@ function ExpenseTable({ expenses, onDeleteExpense }) {
                 </td>
 
                 <td>
-                  <button
-                    type="button"
-                    className="delete-expense-btn"
-                    onClick={() => handleDelete(expense.id)}
-                    aria-label={`Delete ${expense.category} expense`}
-                    title="Delete expense"
-                  >
-                    Delete
-                  </button>
+                  <div className="expense-action-buttons">
+                    <button
+                      type="button"
+                      className="edit-expense-btn"
+                      onClick={() => onEditExpense?.(expense)}
+                      aria-label={`Edit ${expense.category} expense`}
+                      title="Edit expense"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      className="duplicate-expense-btn"
+                      onClick={() => handleDuplicate(expense)}
+                      aria-label={`Duplicate ${expense.category} expense`}
+                      title="Duplicate expense"
+                    >
+                      Duplicate
+                    </button>
+
+                    <button
+                      type="button"
+                      className="delete-expense-btn"
+                      onClick={() => handleDelete(expense.id)}
+                      aria-label={`Delete ${expense.category} expense`}
+                      title="Delete expense"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

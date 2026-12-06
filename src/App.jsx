@@ -30,7 +30,7 @@ const DEFAULT_CATEGORIES = [
 function App() {
   const [expenses, setExpenses] = useLocalStorage("expenses", []);
 
-  const [categories] = useLocalStorage(
+  const [categories, setCategories] = useLocalStorage(
     "categories",
     DEFAULT_CATEGORIES
   );
@@ -39,16 +39,60 @@ function App() {
   const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [expenseToEdit, setExpenseToEdit] = useState(null);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
+  // Open a blank form for adding a new expense.
+  const handleOpenAddForm = () => {
+    setExpenseToEdit(null);
+    setIsFormOpen(true);
+  };
+
+  // Open the form with the selected expense's details.
+  const handleEditExpense = (expense) => {
+    setExpenseToEdit(expense);
+    setIsFormOpen(true);
+  };
+
+  // Close the form and clear the selected expense.
+  const handleCloseForm = () => {
+    setIsFormOpen(false);
+    setExpenseToEdit(null);
+  };
+
   const handleAddExpense = (newExpense) => {
     setExpenses((previousExpenses) => [
       ...previousExpenses,
       newExpense,
+    ]);
+  };
+
+  // Update an existing expense without changing its ID.
+  const handleUpdateExpense = (updatedExpense) => {
+    setExpenses((previousExpenses) =>
+      previousExpenses.map((expense) =>
+        expense.id === updatedExpense.id
+          ? updatedExpense
+          : expense
+      )
+    );
+  };
+
+  // Create a copy of an expense with a unique ID.
+  const handleDuplicateExpense = (expense) => {
+    const duplicatedExpense = {
+      ...expense,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+    };
+
+    setExpenses((previousExpenses) => [
+      ...previousExpenses,
+      duplicatedExpense,
     ]);
   };
 
@@ -62,6 +106,26 @@ function App() {
     setTheme((previousTheme) =>
       previousTheme === "light" ? "dark" : "light"
     );
+  };
+
+  const handleRenameCategory = (oldName, newName) => {
+    setExpenses((previousExpenses) =>
+      previousExpenses.map((expense) =>
+        expense.category === oldName
+          ? { ...expense, category: newName }
+          : expense
+      )
+    );
+
+    if (selectedCategory === oldName) {
+      setSelectedCategory(newName);
+    }
+  };
+
+  const handleDeleteCategory = (categoryName) => {
+    if (selectedCategory === categoryName) {
+      setSelectedCategory("All");
+    }
   };
 
   const filteredExpenses = useMemo(() => {
@@ -133,7 +197,7 @@ function App() {
             <AppLayout
               searchTerm={searchTerm}
               onSearchChange={setSearchTerm}
-              onAddExpense={() => setIsFormOpen(true)}
+              onAddExpense={handleOpenAddForm}
               theme={theme}
               onToggleTheme={handleToggleTheme}
             />
@@ -159,7 +223,9 @@ function App() {
                 sortBy={sortBy}
                 setSortBy={setSortBy}
                 onDeleteExpense={handleDeleteExpense}
-                onAddExpense={() => setIsFormOpen(true)}
+                onEditExpense={handleEditExpense}
+                onDuplicateExpense={handleDuplicateExpense}
+                onAddExpense={handleOpenAddForm}
               />
             }
           />
@@ -182,7 +248,9 @@ function App() {
                 sortBy={sortBy}
                 setSortBy={setSortBy}
                 onDeleteExpense={handleDeleteExpense}
-                onAddExpense={() => setIsFormOpen(true)}
+                onEditExpense={handleEditExpense}
+                onDuplicateExpense={handleDuplicateExpense}
+                onAddExpense={handleOpenAddForm}
               />
             }
           />
@@ -192,7 +260,7 @@ function App() {
             element={
               <AnalyticsPage
                 expenses={expenses}
-                onAddExpense={() => setIsFormOpen(true)}
+                onAddExpense={handleOpenAddForm}
               />
             }
           />
@@ -213,7 +281,10 @@ function App() {
             element={
               <CategoriesPage
                 categories={categories}
+                setCategories={setCategories}
                 expenses={expenses}
+                onRenameCategory={handleRenameCategory}
+                onDeleteCategory={handleDeleteCategory}
               />
             }
           />
@@ -234,8 +305,10 @@ function App() {
 
       <ExpenseForm
         isOpen={isFormOpen}
-        onClose={() => setIsFormOpen(false)}
+        onClose={handleCloseForm}
         onAddExpense={handleAddExpense}
+        onUpdateExpense={handleUpdateExpense}
+        expenseToEdit={expenseToEdit}
         categories={categories}
       />
     </div>

@@ -28,6 +28,8 @@ function Dashboard({
   sortBy,
   setSortBy,
   onDeleteExpense,
+  onEditExpense,
+  onDuplicateExpense,
   onAddExpense,
 }) {
   const [activeTab, setActiveTab] = useState("overview");
@@ -75,6 +77,8 @@ function Dashboard({
         <ExpenseTable
           expenses={filteredExpenses}
           onDeleteExpense={onDeleteExpense}
+          onEditExpense={onEditExpense}
+          onDuplicateExpense={onDuplicateExpense}
         />
       ) : (
         <div className="no-filter-results">

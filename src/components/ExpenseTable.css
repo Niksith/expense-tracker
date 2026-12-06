@@ -121,20 +121,93 @@
   overflow-wrap: anywhere;
 }
 
+/* EXPENSE ACTION BUTTONS */
+
+.expense-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.edit-expense-btn,
+.duplicate-expense-btn,
 .delete-expense-btn {
-  padding: 7px 12px;
-  border: none;
-  border-radius: 6px;
-  background: #fee2e2;
-  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* EDIT - BLUE */
+
+.edit-expense-btn {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #dbeafe;
+}
+
+.edit-expense-btn:hover {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+  transform: translateY(-1px);
+}
+
+/* DUPLICATE - PURPLE */
+
+.duplicate-expense-btn {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-color: #ede9fe;
+}
+
+.duplicate-expense-btn:hover {
+  background: #ede9fe;
+  border-color: #ddd6fe;
+  transform: translateY(-1px);
+}
+
+/* DELETE - RED */
+
+.delete-expense-btn {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fee2e2;
 }
 
 .delete-expense-btn:hover {
-  background: #fecaca;
+  background: #fee2e2;
+  border-color: #fecaca;
+  transform: translateY(-1px);
+}
+
+.edit-expense-btn:focus-visible,
+.duplicate-expense-btn:focus-visible,
+.delete-expense-btn:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.25);
+  outline-offset: 2px;
+}
+
+.edit-expense-btn:active,
+.duplicate-expense-btn:active,
+.delete-expense-btn:active {
+  transform: translateY(0);
 }
 
 /* DARK THEME */
@@ -176,7 +249,8 @@
   color: #d1d5db;
 }
 
-/* Keep category labels readable in dark mode */
+/* DARK THEME CATEGORY LABELS */
+
 .app.dark-theme .category-tag {
   background: #374151;
   color: #c7d2fe;
@@ -212,13 +286,39 @@
   color: #bbf7d0;
 }
 
+/* DARK THEME ACTION BUTTONS */
+
+.app.dark-theme .edit-expense-btn {
+  background: #172554;
+  color: #93c5fd;
+  border-color: #1e3a8a;
+}
+
+.app.dark-theme .edit-expense-btn:hover {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+
+.app.dark-theme .duplicate-expense-btn {
+  background: #2e1065;
+  color: #c4b5fd;
+  border-color: #4c1d95;
+}
+
+.app.dark-theme .duplicate-expense-btn:hover {
+  background: #4c1d95;
+  color: #ede9fe;
+}
+
 .app.dark-theme .delete-expense-btn {
-  background: #7f1d1d;
-  color: #fecaca;
+  background: #450a0a;
+  color: #fca5a5;
+  border-color: #7f1d1d;
 }
 
 .app.dark-theme .delete-expense-btn:hover {
-  background: #991b1b;
+  background: #7f1d1d;
+  color: #fee2e2;
 }
 
 @media (max-width: 650px) {
@@ -233,5 +333,24 @@
   .expense-table th,
   .expense-table td {
     padding: 12px 10px;
+  }
+
+  .expense-action-buttons {
+    gap: 6px;
+  }
+
+  .edit-expense-btn,
+  .duplicate-expense-btn,
+  .delete-expense-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edit-expense-btn,
+  .duplicate-expense-btn,
+  .delete-expense-btn {
+    transition: none;
   }
 }

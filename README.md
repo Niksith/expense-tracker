@@ -27,6 +27,12 @@ A modern, responsive personal finance application built with React and Vite. Exp
 - Input validation and expense notes
 - Search, filter, and sort transactions
 
+### Data Export
+- Export all recorded expenses to CSV
+- Export currently filtered transactions to CSV
+- Excel-compatible UTF-8 encoding
+- Safe CSV formatting to protect against spreadsheet formula injection
+
 ### Category Management
 - Add custom expense categories
 - Rename existing categories
@@ -130,8 +136,7 @@ Data is stored locally in the browser. It does not automatically synchronize bet
 
 ## Future Improvements
 
-- Export expenses to CSV or PDF
-- Expense details and reporting enhancements
+- Export expenses to PDF
 - Improved data visualization
 - Cloud storage and synchronization
 - Additional financial insights
@@ -143,4 +148,4 @@ The application is deployed using Vercel and connected to the GitHub repository 
 ## Author
 
 Developed as a personal expense tracking project.
-    
+  

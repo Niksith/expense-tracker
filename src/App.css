@@ -32,6 +32,60 @@
   line-height: 1.6;
 }
 
+/* Transactions heading and CSV export */
+
+.transactions-heading {
+  gap: 20px;
+}
+
+.export-csv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+
+  padding: 11px 17px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.export-csv-btn:hover:not(:disabled) {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(100, 216, 240, 0.12);
+}
+
+.export-csv-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.export-csv-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.export-csv-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Expense summary */
 
 .summary-card {
@@ -242,9 +296,23 @@
   }
 }
 
-/* Responsive toast */
+/* Responsive layout */
 
 @media (max-width: 600px) {
+  .welcome-section {
+    align-items: flex-start;
+  }
+
+  .transactions-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .export-csv-btn {
+    align-self: flex-start;
+  }
+
   .toast-notification {
     top: 14px;
     right: 12px;
@@ -259,11 +327,13 @@
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .summary-card {
+  .summary-card,
+  .export-csv-btn {
     transition: none;
   }
 
-  .summary-card:hover {
+  .summary-card:hover,
+  .export-csv-btn:hover {
     transform: none;
   }
 

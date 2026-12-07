@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Download } from "lucide-react";
 
 import ExpenseTable from "../components/ExpenseTable";
 import EmptyState from "../components/EmptyState";
@@ -24,16 +25,76 @@ function Transactions({
   onDuplicateExpense,
   onAddExpense,
 }) {
+  // Escape CSV values so commas, quotes, and line breaks are handled correctly.
+  const escapeCSVValue = (value) => {
+    let safeValue = String(value ?? "");
+
+    // Prevent spreadsheet formula injection.
+    if (/^[\s]*[=+\-@]/.test(safeValue)) {
+      safeValue = `'${safeValue}`;
+    }
+
+    return `"${safeValue.replace(/"/g, '""')}"`;
+  };
+
+  // Export the currently filtered transactions as a CSV file.
+  const handleExportCSV = () => {
+    if (filteredExpenses.length === 0) return;
+
+    const headers = ["Amount (INR)", "Category", "Date", "Note"];
+
+    const rows = filteredExpenses.map((expense) => [
+      expense.amount,
+      expense.category,
+      expense.date,
+      expense.note || "",
+    ]);
+
+    const csvContent = [
+      headers.map(escapeCSVValue).join(","),
+      ...rows.map((row) => row.map(escapeCSVValue).join(",")),
+    ].join("\r\n");
+
+    // BOM helps Excel display UTF-8 characters, including ₹, correctly.
+    const blob = new Blob(["\uFEFF", csvContent], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const date = new Date().toISOString().slice(0, 10);
+
+    link.href = url;
+    link.download = `expense-report-${date}.csv`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="dashboard-page">
       {/* Page heading */}
-      <section className="welcome-section">
+      <section className="welcome-section transactions-heading">
         <div>
           <h1>Transactions</h1>
           <p>
             View, search, filter and manage all your expenses.
           </p>
         </div>
+
+        <button
+          type="button"
+          className="export-csv-btn"
+          onClick={handleExportCSV}
+          disabled={filteredExpenses.length === 0}
+        >
+          <Download size={17} />
+          Export CSV
+        </button>
       </section>
 
       {/* Expense summary */}

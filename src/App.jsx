@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
@@ -47,6 +47,42 @@ function App() {
   const [endDate, setEndDate] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
+  // Stores notifications waiting to be displayed.
+  const [toastQueue, setToastQueue] = useState([]);
+
+  // Generates unique notification IDs.
+  const toastIdRef = useRef(0);
+
+  // Display a notification by adding it to the queue.
+  const showToast = (message, type = "success") => {
+    const newToast = {
+      id: ++toastIdRef.current,
+      message,
+      type,
+    };
+
+    setToastQueue((previousQueue) => [
+      ...previousQueue,
+      newToast,
+    ]);
+  };
+
+  // Automatically remove the current notification after 3.5 seconds.
+  useEffect(() => {
+    if (toastQueue.length === 0) return;
+
+    const timer = setTimeout(() => {
+      setToastQueue((previousQueue) => previousQueue.slice(1));
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [toastQueue]);
+
+  // Dismiss the currently displayed notification.
+  const handleDismissToast = () => {
+    setToastQueue((previousQueue) => previousQueue.slice(1));
+  };
+
   // Open a blank form for adding a new expense.
   const handleOpenAddForm = () => {
     setExpenseToEdit(null);
@@ -70,6 +106,8 @@ function App() {
       ...previousExpenses,
       newExpense,
     ]);
+
+    showToast("Expense added successfully!");
   };
 
   // Update an existing expense without changing its ID.
@@ -81,6 +119,8 @@ function App() {
           : expense
       )
     );
+
+    showToast("Expense updated successfully!");
   };
 
   // Create a copy of an expense with a unique ID.
@@ -94,12 +134,16 @@ function App() {
       ...previousExpenses,
       duplicatedExpense,
     ]);
+
+    showToast("Expense duplicated successfully!");
   };
 
   const handleDeleteExpense = (id) => {
     setExpenses((previousExpenses) =>
       previousExpenses.filter((expense) => expense.id !== id)
     );
+
+    showToast("Expense deleted successfully!");
   };
 
   const handleToggleTheme = () => {
@@ -187,6 +231,8 @@ function App() {
     endDate,
     sortBy,
   ]);
+
+  const currentToast = toastQueue[0];
 
   return (
     <div className={`app ${theme}-theme`}>
@@ -302,6 +348,33 @@ function App() {
           />
         </Route>
       </Routes>
+
+      {/* Global toast notification */}
+      {currentToast && (
+        <div
+          key={currentToast.id}
+          className={`toast-notification toast-${currentToast.type}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="toast-indicator" aria-hidden="true">
+            {currentToast.type === "error" ? "!" : "✓"}
+          </span>
+
+          <span className="toast-message">
+            {currentToast.message}
+          </span>
+
+          <button
+            type="button"
+            className="toast-close"
+            onClick={handleDismissToast}
+            aria-label="Dismiss notification"
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       <ExpenseForm
         isOpen={isFormOpen}

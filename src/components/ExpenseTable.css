@@ -1,4 +1,6 @@
 
+/* EXPENSE TABLE */
+
 .expense-table-section {
   margin-top: 30px;
   padding: 24px;
@@ -130,6 +132,7 @@
   flex-wrap: wrap;
 }
 
+.view-expense-btn,
 .edit-expense-btn,
 .duplicate-expense-btn,
 .delete-expense-btn {
@@ -155,7 +158,17 @@
     box-shadow 0.2s ease;
 }
 
-/* EDIT - BLUE */
+.view-expense-btn {
+  background: #ecfeff;
+  color: #0891b2;
+  border-color: #cffafe;
+}
+
+.view-expense-btn:hover {
+  background: #cffafe;
+  border-color: #a5f3fc;
+  transform: translateY(-1px);
+}
 
 .edit-expense-btn {
   background: #eff6ff;
@@ -169,8 +182,6 @@
   transform: translateY(-1px);
 }
 
-/* DUPLICATE - PURPLE */
-
 .duplicate-expense-btn {
   background: #f5f3ff;
   color: #7c3aed;
@@ -182,8 +193,6 @@
   border-color: #ddd6fe;
   transform: translateY(-1px);
 }
-
-/* DELETE - RED */
 
 .delete-expense-btn {
   background: #fef2f2;
@@ -197,6 +206,7 @@
   transform: translateY(-1px);
 }
 
+.view-expense-btn:focus-visible,
 .edit-expense-btn:focus-visible,
 .duplicate-expense-btn:focus-visible,
 .delete-expense-btn:focus-visible {
@@ -204,10 +214,400 @@
   outline-offset: 2px;
 }
 
+.view-expense-btn:active,
 .edit-expense-btn:active,
 .duplicate-expense-btn:active,
 .delete-expense-btn:active {
   transform: translateY(0);
+}
+
+/* EXPENSE DETAILS MODAL */
+
+.expense-details-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(8, 15, 28, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: detailsOverlayFade 0.22s ease;
+}
+
+.expense-details-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: #ffffff;
+  color: #1e293b;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+
+  animation: detailsModalEnter 0.28s ease;
+}
+
+.expense-details-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  color: #64748b;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.expense-details-close:hover {
+  color: #1e293b;
+  background: #e2e8f0;
+  transform: rotate(90deg);
+}
+
+.expense-details-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 26px;
+  padding-right: 30px;
+}
+
+.expense-details-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  color: #0891b2;
+  background: #ecfeff;
+  border: 1px solid #cffafe;
+  border-radius: 14px;
+}
+
+.expense-details-header h2 {
+  margin: 0 0 5px;
+  color: #172536;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.expense-details-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Highlighted amount */
+
+.expense-details-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-bottom: 22px;
+  padding: 22px;
+
+  background: linear-gradient(135deg, #effbff, #f0fdf9);
+  border: 1px solid #d9f3f7;
+  border-radius: 15px;
+}
+
+.expense-details-amount span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.expense-details-amount strong {
+  color: #0f766e;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+/* Expense information rows */
+
+.expense-details-info {
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.expense-detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 58px;
+  padding: 14px 17px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.expense-detail-item:last-child {
+  border-bottom: none;
+}
+
+.expense-detail-item > span {
+  flex-shrink: 0;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.expense-detail-item > strong {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.expense-detail-note {
+  align-items: flex-start;
+}
+
+.expense-detail-note > strong {
+  max-width: 65%;
+  line-height: 1.6;
+}
+
+.expense-details-done {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 11px 18px;
+
+  color: #ffffff;
+  background: #0891b2;
+  border: 1px solid #0891b2;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-details-done:hover {
+  background: #0e7490;
+  box-shadow: 0 5px 14px rgba(8, 145, 178, 0.2);
+  transform: translateY(-1px);
+}
+
+.expense-details-close:focus-visible,
+.expense-details-done:focus-visible {
+  outline: 3px solid rgba(8, 145, 178, 0.3);
+  outline-offset: 3px;
+}
+
+/* DELETE CONFIRMATION DIALOG */
+
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: deleteOverlayFade 0.2s ease;
+}
+
+.delete-confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: deleteModalEnter 0.25s ease;
+}
+
+.delete-confirm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-confirm-close:hover {
+  background: #f1f5f9;
+  color: #1f2937;
+}
+
+.delete-confirm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.delete-confirm-modal h2 {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.delete-confirm-modal > p {
+  margin: 0 auto 22px;
+  max-width: 340px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.delete-expense-details {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 17px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.delete-expense-details div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.delete-expense-details span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.delete-expense-details strong {
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.delete-cancel-btn,
+.delete-confirm-btn {
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.delete-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+.delete-cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+.delete-confirm-btn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.delete-confirm-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.delete-cancel-btn:focus-visible,
+.delete-confirm-btn:focus-visible,
+.delete-confirm-close:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline-offset: 3px;
 }
 
 /* DARK THEME */
@@ -288,6 +688,17 @@
 
 /* DARK THEME ACTION BUTTONS */
 
+.app.dark-theme .view-expense-btn {
+  background: #083344;
+  color: #67e8f9;
+  border-color: #155e75;
+}
+
+.app.dark-theme .view-expense-btn:hover {
+  background: #164e63;
+  color: #cffafe;
+}
+
 .app.dark-theme .edit-expense-btn {
   background: #172554;
   color: #93c5fd;
@@ -321,6 +732,180 @@
   color: #fee2e2;
 }
 
+/* DARK THEME EXPENSE DETAILS */
+
+.app.dark-theme .expense-details-modal {
+  background: #1f2937;
+  color: #f1f5f9;
+  border-color: #374151;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.app.dark-theme .expense-details-close {
+  background: #374151;
+  color: #9ca3af;
+}
+
+.app.dark-theme .expense-details-close:hover {
+  background: #4b5563;
+  color: #ffffff;
+}
+
+.app.dark-theme .expense-details-icon {
+  color: #67e8f9;
+  background: #083344;
+  border-color: #155e75;
+}
+
+.app.dark-theme .expense-details-header h2 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .expense-details-header p {
+  color: #9ca3af;
+}
+
+.app.dark-theme .expense-details-amount {
+  background: linear-gradient(135deg, #102b3c, #12352f);
+  border-color: #24504e;
+}
+
+.app.dark-theme .expense-details-amount span {
+  color: #9ca3af;
+}
+
+.app.dark-theme .expense-details-amount strong {
+  color: #6ee7b7;
+}
+
+.app.dark-theme .expense-details-info {
+  background: #111827;
+  border-color: #374151;
+}
+
+.app.dark-theme .expense-detail-item {
+  border-bottom-color: #374151;
+}
+
+.app.dark-theme .expense-detail-item > span {
+  color: #9ca3af;
+}
+
+.app.dark-theme .expense-detail-item > strong {
+  color: #f1f5f9;
+}
+
+.app.dark-theme .expense-details-done {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #ffffff;
+}
+
+.app.dark-theme .expense-details-done:hover {
+  background: #0891b2;
+}
+
+/* DARK THEME DELETE DIALOG */
+
+.app.dark-theme .delete-confirm-modal {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+.app.dark-theme .delete-confirm-close {
+  color: #9ca3af;
+}
+
+.app.dark-theme .delete-confirm-close:hover {
+  background: #374151;
+  color: #f9fafb;
+}
+
+.app.dark-theme .delete-confirm-icon {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+.app.dark-theme .delete-confirm-modal h2 {
+  color: #f9fafb;
+}
+
+.app.dark-theme .delete-confirm-modal > p {
+  color: #9ca3af;
+}
+
+.app.dark-theme .delete-expense-details {
+  background: #111827;
+  border-color: #374151;
+}
+
+.app.dark-theme .delete-expense-details span {
+  color: #9ca3af;
+}
+
+.app.dark-theme .delete-expense-details strong {
+  color: #f9fafb;
+}
+
+.app.dark-theme .delete-cancel-btn {
+  background: #374151;
+  color: #e5e7eb;
+  border-color: #4b5563;
+}
+
+.app.dark-theme .delete-cancel-btn:hover {
+  background: #4b5563;
+}
+
+/* ANIMATIONS */
+
+@keyframes deleteOverlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deleteModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes detailsOverlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detailsModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 650px) {
   .expense-table-section {
     padding: 16px;
@@ -339,18 +924,70 @@
     gap: 6px;
   }
 
+  .view-expense-btn,
   .edit-expense-btn,
   .duplicate-expense-btn,
   .delete-expense-btn {
     padding: 7px 9px;
     font-size: 11px;
   }
+
+  .expense-details-modal {
+    padding: 24px 19px;
+    border-radius: 17px;
+  }
+
+  .expense-details-header h2 {
+    font-size: 18px;
+  }
+
+  .expense-details-amount {
+    padding: 18px;
+  }
+
+  .expense-details-amount strong {
+    font-size: 25px;
+  }
+
+  .expense-detail-item {
+    padding: 13px;
+  }
+
+  .delete-confirm-modal {
+    padding: 25px 20px;
+  }
+
+  .delete-confirm-modal h2 {
+    font-size: 19px;
+  }
+
+  .delete-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-cancel-btn,
+  .delete-confirm-btn {
+    width: 100%;
+  }
 }
 
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+  .view-expense-btn,
   .edit-expense-btn,
   .duplicate-expense-btn,
-  .delete-expense-btn {
+  .delete-expense-btn,
+  .delete-confirm-overlay,
+  .delete-confirm-modal,
+  .delete-confirm-close,
+  .delete-cancel-btn,
+  .delete-confirm-btn,
+  .expense-details-overlay,
+  .expense-details-modal,
+  .expense-details-close,
+  .expense-details-done {
+    animation: none;
     transition: none;
   }
 }

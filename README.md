@@ -1,89 +1,69 @@
-# 💸 ExpenseFlow — Personal Expense Tracker
 
-A modern, responsive expense tracking application built with **React and Vite**. ExpenseFlow helps you manage daily expenses, organize spending by category, monitor budgets, and understand your financial habits through interactive analytics.
+# ExpenseFlow — Personal Expense Tracker
 
-\<p align="center">
-&#x20; \<a href="[https://expense-tracker-wine-one-66.vercel.app/](https://expense-tracker-wine-one-66.vercel.app/)">
-&#x20;   \<strong>🚀 View Live Demo\</strong>
-&#x20; \</a>
-\</p>
+A modern, responsive personal finance application built with React and Vite. ExpenseFlow helps users manage daily expenses, organize spending categories, monitor monthly budgets, and understand their spending habits through interactive analytics.
 
----
+## Live Demo
 
-## ✨ Features
+[View ExpenseFlow](https://expense-tracker-wine-one-66.vercel.app/)
 
-### 📊 Dashboard
+## GitHub Repository
 
-- Overview of total expenses and monthly spending.
-- Average transaction amount.
-- Transaction count and spending summaries.
-- Multiple dashboard views: Overview, Spending, Trends, and Insights.
+[github.com/Niksith/expense-tracker](https://github.com/Niksith/expense-tracker)
 
-### 💳 Expense Management
+## Features
 
-- Add new expenses.
-- Edit existing transactions.
-- Duplicate expenses.
-- Delete expenses with confirmation.
-- Search expenses by category or note.
-- Filter transactions by category and date.
-- Sort by date and amount.
+### Dashboard
+- Overview of total expenses, monthly spending, and transactions
+- Dashboard tabs for Overview, Spending, Trends, and Insights
+- Recent expense summaries
 
-### 🗂️ Category Management
+### Expense Management
+- Add new expenses
+- Edit existing expenses
+- Duplicate expenses
+- View complete expense details
+- Delete expenses with a confirmation dialog
+- Input validation and expense notes
+- Search, filter, and sort transactions
 
-- Create custom expense categories.
-- Rename existing categories.
-- Automatically update expense references when a category is renamed.
-- Prevent deletion of categories that are currently being used by expenses.
+### Category Management
+- Add custom expense categories
+- Rename existing categories
+- Delete unused categories
+- Prevent deletion of categories currently assigned to expenses
 
-### 🎯 Budget Management
+### Budget Management
+- Set and update monthly budgets
+- Track current-month spending
+- View remaining budget
+- Monitor budget progress and spending warnings
 
-- Set and update monthly budgets.
-- Track spending against your budget.
-- View remaining budget.
-- Receive warnings when spending approaches or exceeds the budget.
+### Analytics
+- Monthly spending charts
+- Category-wise spending breakdown
+- Total and average spending insights
+- Highest spending category
 
-### 📈 Analytics
+### User Experience
+- Responsive layout
+- Light and dark themes
+- Sidebar navigation
+- Toast notifications
+- Interactive modals and confirmation dialogs
 
-- Interactive spending charts.
-- Monthly expense comparisons.
-- Category-wise spending breakdown.
-- Spending summaries and insights.
+## Tech Stack
 
-### 🎨 User Experience
+- React
+- Vite
+- JavaScript
+- React Router
+- CSS3
+- Lucide React
+- Recharts
+- Browser Local Storage
 
-- Clean, modern dashboard interface.
-- Light and dark themes.
-- Responsive layout.
-- Collapsible sidebar navigation.
-- Data persistence using browser localStorage.
-
----
-
-## 🛠️ Tech Stack
-
-| Technology   | Purpose                           |
-| ------------ | --------------------------------- |
-| React        | User interface                    |
-| Vite         | Development server and build tool |
-| JavaScript   | Application logic                 |
-| React Router | Page navigation                   |
-| CSS3         | Styling and responsive design     |
-| Lucide React | Icons                             |
-| Recharts     | Data visualization                |
-| localStorage | Browser-based data persistence    |
-
----
-
-## 🚀 Getting Started
-
-Follow these instructions to run ExpenseFlow locally.
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) installed.
-- npm package manager.
-- Git installed.
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -91,7 +71,7 @@ Follow these instructions to run ExpenseFlow locally.
 git clone https://github.com/Niksith/expense-tracker.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Open the project folder
 
 ```bash
 cd expense-tracker
@@ -109,23 +89,21 @@ npm install
 npm run dev
 ```
 
-### 5. Open the application
+Open the local URL displayed in your terminal.
 
-Visit the local URL shown in your terminal, usually:
+## Production Build
 
-```text
-http://localhost:5173
+To create an optimized production build:
+
+```bash
+npm run build
 ```
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 expense-tracker/
-│
 ├── public/
-│
 ├── src/
 │   ├── components/
 │   │   ├── layout/
@@ -134,73 +112,35 @@ expense-tracker/
 │   │   ├── analytics/
 │   │   ├── budget/
 │   │   └── common/
-│   │
 │   ├── hooks/
-│   │   └── useLocalStorage.js
-│   │
 │   ├── pages/
-│   │   ├── Dashboard.jsx
-│   │   ├── Transactions.jsx
-│   │   ├── AnalyticsPage.jsx
-│   │   ├── BudgetPage.jsx
-│   │   ├── CategoriesPage.jsx
-│   │   └── SettingsPage.jsx
-│   │
 │   ├── App.jsx
 │   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-│
+│   └── index.css
 ├── index.html
 ├── package.json
 └── README.md
 ```
 
----
+## Data Storage
 
-## 💾 Data Storage
+ExpenseFlow currently uses browser Local Storage to save expenses, categories, budgets, and theme preferences.
 
-ExpenseFlow currently uses browser **localStorage** to save:
+Data is stored locally in the browser. It does not automatically synchronize between different browsers or devices.
 
-- Expense records
-- Custom categories
-- Monthly budget
-- Theme preference
+## Future Improvements
 
-**Note:** Data is stored locally in the browser. It is not synchronized between different browsers or devices.
+- Export expenses to CSV or PDF
+- Expense details and reporting enhancements
+- Improved data visualization
+- Cloud storage and synchronization
+- Additional financial insights
 
----
+## Deployment
 
-## 🌐 Live Deployment
+The application is deployed using Vercel and connected to the GitHub repository for automatic deployments.
 
-The application is deployed using Vercel.
+## Author
 
-🔗 **Live Application:** [https://expense-tracker-wine-one-66.vercel.app/](https://expense-tracker-wine-one-66.vercel.app/)
-
-📦 **GitHub Repository:** [https://github.com/Niksith/expense-tracker](https://github.com/Niksith/expense-tracker)
-
----
-
-## 🗺️ Future Improvements
-
-Planned enhancements for upcoming development milestones:
-
-- [ ] Advanced monthly and yearly financial reports
-- [ ] CSV export and import
-- [ ] Data backup and restore
-- [ ] Improved notifications and user feedback
-- [ ] More detailed spending insights
-- [ ] Further mobile experience improvements
-- [ ] Cloud storage and account synchronization
-
----
-
-## 👨‍💻 Author
-
-**ExpenseFlow** is a personal project developed to explore modern frontend development, React component architecture, state management, data visualization, and responsive UI design.
-
----
-
-\<p align="center">
-&#x20; ⭐ If you find this project useful, consider giving the repository a star!
-\</p>
+Developed as a personal expense tracking project.
+    

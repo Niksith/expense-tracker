@@ -16,6 +16,8 @@ function ExpenseForm({
     return today.toISOString().split("T")[0];
   };
 
+  const MAX_NOTE_LENGTH = 200;
+
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
   const [date, setDate] = useState(getTodayDate());
@@ -47,10 +49,11 @@ function ExpenseForm({
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const numericAmount = Number(amount);
+    const trimmedAmount = amount.trim();
+    const numericAmount = Number(trimmedAmount);
 
     if (
-      !amount.trim() ||
+      !trimmedAmount ||
       !Number.isFinite(numericAmount) ||
       numericAmount <= 0
     ) {
@@ -58,13 +61,54 @@ function ExpenseForm({
       return;
     }
 
-    if (!category) {
+    if (!/^\d+(\.\d{1,2})?$/.test(trimmedAmount)) {
+      setError("Amount can contain a maximum of two decimal places.");
+      return;
+    }
+
+    if (!category.trim()) {
       setError("Please select a category.");
       return;
     }
 
+    if (!categories.includes(category)) {
+      setError("Please select a valid category from the list.");
+      return;
+    }
+
+    // Validate the date without converting local time to UTC.
     if (!date) {
       setError("Please select a date.");
+      return;
+    }
+
+    const datePattern = /^(\d{4})-(\d{2})-(\d{2})$/;
+    const dateMatch = date.match(datePattern);
+
+    if (!dateMatch) {
+      setError("Please enter a valid date.");
+      return;
+    }
+
+    const year = Number(dateMatch[1]);
+    const month = Number(dateMatch[2]);
+    const day = Number(dateMatch[3]);
+
+    const parsedDate = new Date(Date.UTC(year, month - 1, day));
+
+    if (
+      parsedDate.getUTCFullYear() !== year ||
+      parsedDate.getUTCMonth() !== month - 1 ||
+      parsedDate.getUTCDate() !== day
+    ) {
+      setError("Please enter a valid date.");
+      return;
+    }
+
+    const trimmedNote = note.trim();
+
+    if (trimmedNote.length > MAX_NOTE_LENGTH) {
+      setError(`Note cannot exceed ${MAX_NOTE_LENGTH} characters.`);
       return;
     }
 
@@ -72,7 +116,7 @@ function ExpenseForm({
       amount: numericAmount,
       category,
       date,
-      note: note.trim(),
+      note: trimmedNote,
     };
 
     if (isEditMode) {
@@ -188,10 +232,19 @@ function ExpenseForm({
                 setError("");
               }}
               rows="3"
+              maxLength={MAX_NOTE_LENGTH}
             />
+
+            <small className="note-character-count">
+              {note.length}/{MAX_NOTE_LENGTH} characters
+            </small>
           </div>
 
-          {error && <p className="form-error">{error}</p>}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <div className="expense-form-actions">
             <button

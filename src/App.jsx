@@ -110,6 +110,30 @@ function App() {
     showToast("Expense added successfully!");
   };
 
+  // Import multiple validated expenses without replacing existing records.
+  const handleImportExpenses = (importedExpenses) => {
+    if (!Array.isArray(importedExpenses) || importedExpenses.length === 0) {
+      showToast("No valid expenses were provided for import.", "error");
+      return;
+    }
+
+    const expensesWithIds = importedExpenses.map((expense) => ({
+      ...expense,
+      id:
+        expense.id ||
+        `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`,
+    }));
+
+    setExpenses((previousExpenses) => [
+      ...previousExpenses,
+      ...expensesWithIds,
+    ]);
+
+    showToast(
+      `${expensesWithIds.length} expense(s) imported successfully!`
+    );
+  };
+
   // Update an existing expense without changing its ID.
   const handleUpdateExpense = (updatedExpense) => {
     setExpenses((previousExpenses) =>
@@ -289,7 +313,7 @@ function App() {
                 setSelectedCategory={setSelectedCategory}
                 startDate={startDate}
                 setStartDate={setStartDate}
-                endDate={endDate}
+                endDate={setEndDate}
                 setEndDate={setEndDate}
                 sortBy={sortBy}
                 setSortBy={setSortBy}
@@ -297,6 +321,7 @@ function App() {
                 onEditExpense={handleEditExpense}
                 onDuplicateExpense={handleDuplicateExpense}
                 onAddExpense={handleOpenAddForm}
+                onImportExpenses={handleImportExpenses}
               />
             }
           />

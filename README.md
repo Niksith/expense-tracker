@@ -1,4 +1,3 @@
-
 # ExpenseFlow — Personal Expense Tracker
 
 A modern, responsive personal finance application built with React and Vite. ExpenseFlow helps users manage daily expenses, organize spending categories, monitor monthly budgets, and understand their spending habits through interactive analytics.
@@ -27,7 +26,12 @@ A modern, responsive personal finance application built with React and Vite. Exp
 - Input validation and expense notes
 - Search, filter, and sort transactions
 
-### Data Export
+### Data Import & Export
+- Import expenses from CSV files
+- Preview CSV data before importing
+- Validate amounts, categories, and dates
+- Detect duplicate transactions
+- Display import summaries showing successful, duplicate, and invalid records
 - Export all recorded expenses to CSV
 - Export currently filtered transactions to CSV
 - Excel-compatible UTF-8 encoding
@@ -140,6 +144,9 @@ Data is stored locally in the browser. It does not automatically synchronize bet
 - Improved data visualization
 - Cloud storage and synchronization
 - Additional financial insights
+- Recurring expense management
+- Advanced data backup and restore
+- Shared expense tracking and group management
 
 ## Deployment
 
@@ -148,4 +155,3 @@ The application is deployed using Vercel and connected to the GitHub repository 
 ## Author
 
 Developed as a personal expense tracking project.
-  

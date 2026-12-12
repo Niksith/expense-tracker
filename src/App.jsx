@@ -28,7 +28,6 @@ const DEFAULT_CATEGORIES = [
   "Other",
 ];
 
-// Returns today's date in YYYY-MM-DD format using local time.
 const getLocalDateString = (date = new Date()) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -37,14 +36,11 @@ const getLocalDateString = (date = new Date()) => {
   return `${year}-${month}-${day}`;
 };
 
-// Parses a YYYY-MM-DD date without introducing UTC timezone shifts.
 const parseLocalDate = (dateString) => {
   const [year, month, day] = dateString.split("-").map(Number);
   return new Date(year, month - 1, day);
 };
 
-// Advances a recurring date according to its frequency.
-// Monthly and yearly dates are clamped to the last valid day of the month.
 const getNextDueDate = (dateString, frequency) => {
   const date = parseLocalDate(dateString);
 
@@ -111,16 +107,11 @@ function App() {
   const [endDate, setEndDate] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
-  // Stores notifications waiting to be displayed.
   const [toastQueue, setToastQueue] = useState([]);
 
-  // Generates unique notification IDs.
   const toastIdRef = useRef(0);
-
-  // Prevents the same recurring occurrence from being processed twice.
   const processedRecurringRef = useRef(new Set());
 
-  // Display a notification by adding it to the queue.
   const showToast = (message, type = "success") => {
     const newToast = {
       id: ++toastIdRef.current,
@@ -134,7 +125,6 @@ function App() {
     ]);
   };
 
-  // Automatically remove the current notification after 3.5 seconds.
   useEffect(() => {
     if (toastQueue.length === 0) return;
 
@@ -159,7 +149,6 @@ function App() {
 
       const processingKey = `${schedule.id}-${schedule.nextDueDate}`;
 
-      // Avoid processing the same schedule occurrence more than once.
       if (processedRecurringRef.current.has(processingKey)) {
         return;
       }
@@ -173,7 +162,6 @@ function App() {
       let occurrenceDate = schedule.nextDueDate;
       let generatedCount = 0;
 
-      // Catch up on missed occurrences, with a safety limit.
       while (occurrenceDate <= today && generatedCount < 1000) {
         const generatedExpenseId = `recurring-${schedule.id}-${occurrenceDate}`;
 
@@ -201,11 +189,8 @@ function App() {
       });
     });
 
-    if (expensesToGenerate.length === 0) {
-      return;
-    }
+    if (expensesToGenerate.length === 0) return;
 
-    // Add only expenses that do not already exist.
     setExpenses((previousExpenses) => {
       const existingIds = new Set(
         previousExpenses.map((expense) => expense.id)
@@ -215,14 +200,11 @@ function App() {
         (expense) => !existingIds.has(expense.id)
       );
 
-      if (newExpenses.length === 0) {
-        return previousExpenses;
-      }
+      if (newExpenses.length === 0) return previousExpenses;
 
       return [...previousExpenses, ...newExpenses];
     });
 
-    // Advance the next due date for each processed schedule.
     setRecurringExpenses((previousSchedules) =>
       previousSchedules.map((schedule) => {
         const updatedSchedule = updatedSchedules.find(
@@ -234,24 +216,20 @@ function App() {
     );
   }, [recurringExpenses, expenses, setExpenses, setRecurringExpenses]);
 
-  // Dismiss the currently displayed notification.
   const handleDismissToast = () => {
     setToastQueue((previousQueue) => previousQueue.slice(1));
   };
 
-  // Open a blank form for adding a new expense.
   const handleOpenAddForm = () => {
     setExpenseToEdit(null);
     setIsFormOpen(true);
   };
 
-  // Open the form with the selected expense's details.
   const handleEditExpense = (expense) => {
     setExpenseToEdit(expense);
     setIsFormOpen(true);
   };
 
-  // Close the form and clear the selected expense.
   const handleCloseForm = () => {
     setIsFormOpen(false);
     setExpenseToEdit(null);
@@ -266,7 +244,6 @@ function App() {
     showToast("Expense added successfully!");
   };
 
-  // Import multiple validated expenses without replacing existing records.
   const handleImportExpenses = (importedExpenses) => {
     if (!Array.isArray(importedExpenses) || importedExpenses.length === 0) {
       showToast("No valid expenses were provided for import.", "error");
@@ -290,7 +267,6 @@ function App() {
     );
   };
 
-  // Update an existing expense without changing its ID.
   const handleUpdateExpense = (updatedExpense) => {
     setExpenses((previousExpenses) =>
       previousExpenses.map((expense) =>
@@ -303,7 +279,6 @@ function App() {
     showToast("Expense updated successfully!");
   };
 
-  // Create a copy of an expense with a unique ID.
   const handleDuplicateExpense = (expense) => {
     const duplicatedExpense = {
       ...expense,
@@ -536,13 +511,20 @@ function App() {
                 onToggleTheme={handleToggleTheme}
                 expenses={expenses}
                 categories={categories}
+                monthlyBudget={budget}
+                setMonthlyBudget={setBudget}
+                recurringExpenses={recurringExpenses}
+                setExpenses={setExpenses}
+                setCategories={setCategories}
+                setTheme={setTheme}
+                setRecurringExpenses={setRecurringExpenses}
+                onShowToast={showToast}
               />
             }
           />
         </Route>
       </Routes>
 
-      {/* Global toast notification */}
       {currentToast && (
         <div
           key={currentToast.id}

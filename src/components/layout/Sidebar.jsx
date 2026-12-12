@@ -43,7 +43,7 @@ function Sidebar({
 
         {!isCollapsed && (
           <div className="brand-info">
-            <h2>ExpenseFlow</h2>
+            <h2>TrackExpense</h2>
             <span>PERSONAL FINANCE</span>
           </div>
         )}
@@ -106,7 +106,7 @@ function Sidebar({
 
         {!isCollapsed && (
           <div className="sidebar-footer">
-            <span>ExpenseFlow</span>
+            <span>TrackExpense</span>
             <small>Manage your money wisely.</small>
           </div>
         )}

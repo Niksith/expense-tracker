@@ -24,7 +24,7 @@ function SettingsPage({
         <div>
           <h1>Settings</h1>
           <p>
-            Customize your ExpenseFlow experience and manage
+            Customize your TrackExpense experience and manage
             your application preferences.
           </p>
         </div>
@@ -109,7 +109,7 @@ function SettingsPage({
         <div className="settings-section-heading">
           <Info size={20} />
           <div>
-            <h2>About ExpenseFlow</h2>
+            <h2>About TrackExpense</h2>
             <p>Application information.</p>
           </div>
         </div>
@@ -120,7 +120,7 @@ function SettingsPage({
           </div>
 
           <div>
-            <h3>ExpenseFlow</h3>
+            <h3>TrackExpense</h3>
             <p>Personal Expense Tracker</p>
             <span>Version 1.0.0</span>
           </div>

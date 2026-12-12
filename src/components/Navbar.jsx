@@ -1,4 +1,3 @@
-
 import React from "react";
 import "./Navbar.css";
 
@@ -7,7 +6,7 @@ function Navbar({ onAddExpense, theme, onToggleTheme }) {
     <nav className="navbar">
       <div className="navbar-logo">
         <span className="logo-icon">💰</span>
-        <h2>Expense Tracker</h2>
+        <h2>TrackExpense</h2>
       </div>
 
       <div className="navbar-actions">

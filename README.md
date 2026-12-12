@@ -1,10 +1,10 @@
-# ExpenseFlow — Personal Expense Tracker
+# TrackExpense — Personal Expense Tracker
 
-A modern, responsive personal finance application built with React and Vite. ExpenseFlow helps users manage daily expenses, organize spending categories, monitor monthly budgets, and understand their spending habits through interactive analytics.
+A modern, responsive personal finance application built with React and Vite. TrackExpense helps users manage daily expenses, organize spending categories, monitor monthly budgets, and understand their spending habits through interactive analytics.
 
 ## Live Demo
 
-[View ExpenseFlow](https://expense-tracker-wine-one-66.vercel.app/)
+[View TrackExpense](https://expense-tracker-wine-one-66.vercel.app/)
 
 ## GitHub Repository
 
@@ -134,7 +134,7 @@ expense-tracker/
 
 ## Data Storage
 
-ExpenseFlow currently uses browser Local Storage to save expenses, categories, budgets, and theme preferences.
+TrackExpense currently uses browser Local Storage to save expenses, categories, budgets, and theme preferences.
 
 Data is stored locally in the browser. It does not automatically synchronize between different browsers or devices.
 

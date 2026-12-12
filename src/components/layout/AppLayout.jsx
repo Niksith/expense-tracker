@@ -71,7 +71,7 @@ function AppLayout({
             )}
           </button>
 
-          <span>ExpenseFlow</span>
+          <span>TrackExpense</span>
         </div>
 
         <Topbar

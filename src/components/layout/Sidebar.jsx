@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleDollarSign,
+  Repeat,
 } from "lucide-react";
 
 import "./Sidebar.css";
@@ -25,6 +26,7 @@ function Sidebar({
   const navigationItems = [
     { name: "Dashboard", path: "/", icon: LayoutDashboard },
     { name: "Transactions", path: "/expenses", icon: Receipt },
+    { name: "Recurring Expenses", path: "/recurring", icon: Repeat },
     { name: "Analytics", path: "/analytics", icon: ChartNoAxesCombined },
     { name: "Budget", path: "/budget", icon: Wallet },
     { name: "Categories", path: "/categories", icon: Tags },

@@ -10,6 +10,7 @@ import AnalyticsPage from "./pages/AnalyticsPage";
 import BudgetPage from "./pages/BudgetPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import SettingsPage from "./pages/SettingsPage";
+import RecurringExpenses from "./pages/RecurringExpenses";
 
 import ExpenseForm from "./components/ExpenseForm";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -27,6 +28,64 @@ const DEFAULT_CATEGORIES = [
   "Other",
 ];
 
+// Returns today's date in YYYY-MM-DD format using local time.
+const getLocalDateString = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+// Parses a YYYY-MM-DD date without introducing UTC timezone shifts.
+const parseLocalDate = (dateString) => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
+
+// Advances a recurring date according to its frequency.
+// Monthly and yearly dates are clamped to the last valid day of the month.
+const getNextDueDate = (dateString, frequency) => {
+  const date = parseLocalDate(dateString);
+
+  if (frequency === "daily") {
+    date.setDate(date.getDate() + 1);
+  } else if (frequency === "weekly") {
+    date.setDate(date.getDate() + 7);
+  } else if (frequency === "monthly") {
+    const originalDay = date.getDate();
+    const nextMonth = date.getMonth() + 1;
+
+    date.setDate(1);
+    date.setMonth(nextMonth);
+
+    const lastDayOfMonth = new Date(
+      date.getFullYear(),
+      date.getMonth() + 1,
+      0
+    ).getDate();
+
+    date.setDate(Math.min(originalDay, lastDayOfMonth));
+  } else if (frequency === "yearly") {
+    const originalMonth = date.getMonth();
+    const originalDay = date.getDate();
+
+    date.setDate(1);
+    date.setFullYear(date.getFullYear() + 1);
+    date.setMonth(originalMonth);
+
+    const lastDayOfMonth = new Date(
+      date.getFullYear(),
+      originalMonth + 1,
+      0
+    ).getDate();
+
+    date.setDate(Math.min(originalDay, lastDayOfMonth));
+  }
+
+  return getLocalDateString(date);
+};
+
 function App() {
   const [expenses, setExpenses] = useLocalStorage("expenses", []);
 
@@ -37,6 +96,11 @@ function App() {
 
   const [theme, setTheme] = useLocalStorage("theme", "light");
   const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
+
+  const [recurringExpenses, setRecurringExpenses] = useLocalStorage(
+    "recurringExpenses",
+    []
+  );
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [expenseToEdit, setExpenseToEdit] = useState(null);
@@ -52,6 +116,9 @@ function App() {
 
   // Generates unique notification IDs.
   const toastIdRef = useRef(0);
+
+  // Prevents the same recurring occurrence from being processed twice.
+  const processedRecurringRef = useRef(new Set());
 
   // Display a notification by adding it to the queue.
   const showToast = (message, type = "success") => {
@@ -77,6 +144,95 @@ function App() {
 
     return () => clearTimeout(timer);
   }, [toastQueue]);
+
+  // Automatically generate expenses when recurring schedules are due.
+  useEffect(() => {
+    const today = getLocalDateString();
+
+    const expensesToGenerate = [];
+    const updatedSchedules = [];
+
+    recurringExpenses.forEach((schedule) => {
+      if (schedule.status !== "active" || !schedule.nextDueDate) {
+        return;
+      }
+
+      const processingKey = `${schedule.id}-${schedule.nextDueDate}`;
+
+      // Avoid processing the same schedule occurrence more than once.
+      if (processedRecurringRef.current.has(processingKey)) {
+        return;
+      }
+
+      if (schedule.nextDueDate > today) {
+        return;
+      }
+
+      processedRecurringRef.current.add(processingKey);
+
+      let occurrenceDate = schedule.nextDueDate;
+      let generatedCount = 0;
+
+      // Catch up on missed occurrences, with a safety limit.
+      while (occurrenceDate <= today && generatedCount < 1000) {
+        const generatedExpenseId = `recurring-${schedule.id}-${occurrenceDate}`;
+
+        expensesToGenerate.push({
+          id: generatedExpenseId,
+          amount: Number(schedule.amount),
+          category: schedule.category,
+          note: schedule.note || "",
+          date: occurrenceDate,
+          recurringId: schedule.id,
+          recurringDate: occurrenceDate,
+        });
+
+        occurrenceDate = getNextDueDate(
+          occurrenceDate,
+          schedule.frequency
+        );
+
+        generatedCount += 1;
+      }
+
+      updatedSchedules.push({
+        ...schedule,
+        nextDueDate: occurrenceDate,
+      });
+    });
+
+    if (expensesToGenerate.length === 0) {
+      return;
+    }
+
+    // Add only expenses that do not already exist.
+    setExpenses((previousExpenses) => {
+      const existingIds = new Set(
+        previousExpenses.map((expense) => expense.id)
+      );
+
+      const newExpenses = expensesToGenerate.filter(
+        (expense) => !existingIds.has(expense.id)
+      );
+
+      if (newExpenses.length === 0) {
+        return previousExpenses;
+      }
+
+      return [...previousExpenses, ...newExpenses];
+    });
+
+    // Advance the next due date for each processed schedule.
+    setRecurringExpenses((previousSchedules) =>
+      previousSchedules.map((schedule) => {
+        const updatedSchedule = updatedSchedules.find(
+          (item) => item.id === schedule.id
+        );
+
+        return updatedSchedule || schedule;
+      })
+    );
+  }, [recurringExpenses, expenses, setExpenses, setRecurringExpenses]);
 
   // Dismiss the currently displayed notification.
   const handleDismissToast = () => {
@@ -313,7 +469,7 @@ function App() {
                 setSelectedCategory={setSelectedCategory}
                 startDate={startDate}
                 setStartDate={setStartDate}
-                endDate={setEndDate}
+                endDate={endDate}
                 setEndDate={setEndDate}
                 sortBy={sortBy}
                 setSortBy={setSortBy}
@@ -322,6 +478,18 @@ function App() {
                 onDuplicateExpense={handleDuplicateExpense}
                 onAddExpense={handleOpenAddForm}
                 onImportExpenses={handleImportExpenses}
+              />
+            }
+          />
+
+          <Route
+            path="recurring"
+            element={
+              <RecurringExpenses
+                recurringExpenses={recurringExpenses}
+                setRecurringExpenses={setRecurringExpenses}
+                categories={categories}
+                onShowToast={showToast}
               />
             }
           />

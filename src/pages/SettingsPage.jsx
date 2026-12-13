@@ -23,6 +23,8 @@ function SettingsPage({
   monthlyBudget,
   setMonthlyBudget,
   recurringExpenses,
+  categoryBudgets = {},
+  setCategoryBudgets,
   setExpenses,
   setCategories,
   setTheme,
@@ -50,6 +52,7 @@ function SettingsPage({
           expenses,
           categories,
           monthlyBudget,
+          categoryBudgets,
           recurringExpenses,
           theme,
         },
@@ -94,6 +97,20 @@ function SettingsPage({
 
     const { data } = backup;
 
+    const validCategoryBudgets =
+      data.categoryBudgets === undefined ||
+      (
+        data.categoryBudgets !== null &&
+        typeof data.categoryBudgets === "object" &&
+        !Array.isArray(data.categoryBudgets) &&
+        Object.values(data.categoryBudgets).every(
+          (amount) =>
+            typeof amount === "number" &&
+            Number.isFinite(amount) &&
+            amount > 0
+        )
+      );
+
     return (
       Array.isArray(data.expenses) &&
       Array.isArray(data.categories) &&
@@ -101,7 +118,8 @@ function SettingsPage({
       typeof data.monthlyBudget === "number" &&
       Number.isFinite(data.monthlyBudget) &&
       data.monthlyBudget >= 0 &&
-      ["light", "dark"].includes(data.theme)
+      ["light", "dark"].includes(data.theme) &&
+      validCategoryBudgets
     );
   };
 
@@ -127,7 +145,7 @@ function SettingsPage({
       }
 
       const confirmed = window.confirm(
-        "Restoring this backup will replace your current expenses, categories, budget, recurring schedules, and theme. Continue?"
+        "Restoring this backup will replace your current expenses, categories, overall budget, category budgets, recurring schedules, and theme. Continue?"
       );
 
       if (!confirmed) return;
@@ -137,6 +155,7 @@ function SettingsPage({
       setExpenses(data.expenses);
       setCategories(data.categories);
       setMonthlyBudget(data.monthlyBudget);
+      setCategoryBudgets?.(data.categoryBudgets || {});
       setRecurringExpenses(data.recurringExpenses);
       setTheme(data.theme);
 
@@ -228,8 +247,9 @@ function SettingsPage({
             <div>
               <h3>Export Backup</h3>
               <p>
-                Download your expenses, categories, budgets,
-                recurring schedules, and preferences as a JSON file.
+                Download your expenses, categories, overall and
+                category budgets, recurring schedules, and
+                preferences as a JSON file.
               </p>
             </div>
           </div>
@@ -315,6 +335,11 @@ function SettingsPage({
           <article className="settings-info-card">
             <span>Recurring Schedules</span>
             <h3>{recurringExpenses.length}</h3>
+          </article>
+
+          <article className="settings-info-card">
+            <span>Category Budgets</span>
+            <h3>{Object.keys(categoryBudgets).length}</h3>
           </article>
         </div>
 

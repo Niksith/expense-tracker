@@ -93,6 +93,11 @@ function App() {
   const [theme, setTheme] = useLocalStorage("theme", "light");
   const [budget, setBudget] = useLocalStorage("monthlyBudget", 0);
 
+  const [categoryBudgets, setCategoryBudgets] = useLocalStorage(
+    "categoryBudgets",
+    {}
+  );
+
   const [recurringExpenses, setRecurringExpenses] = useLocalStorage(
     "recurringExpenses",
     []
@@ -316,6 +321,20 @@ function App() {
       )
     );
 
+    setCategoryBudgets((previousBudgets) => {
+      if (!Object.prototype.hasOwnProperty.call(previousBudgets, oldName)) {
+        return previousBudgets;
+      }
+
+      const updatedBudgets = { ...previousBudgets };
+      const oldBudget = updatedBudgets[oldName];
+
+      delete updatedBudgets[oldName];
+      updatedBudgets[newName] = oldBudget;
+
+      return updatedBudgets;
+    });
+
     if (selectedCategory === oldName) {
       setSelectedCategory(newName);
     }
@@ -325,6 +344,17 @@ function App() {
     if (selectedCategory === categoryName) {
       setSelectedCategory("All");
     }
+
+    setCategoryBudgets((previousBudgets) => {
+      if (!Object.prototype.hasOwnProperty.call(previousBudgets, categoryName)) {
+        return previousBudgets;
+      }
+
+      const updatedBudgets = { ...previousBudgets };
+      delete updatedBudgets[categoryName];
+
+      return updatedBudgets;
+    });
   };
 
   const filteredExpenses = useMemo(() => {
@@ -486,6 +516,10 @@ function App() {
                 budget={budget}
                 setBudget={setBudget}
                 expenses={expenses}
+                categories={categories}
+                categoryBudgets={categoryBudgets}
+                setCategoryBudgets={setCategoryBudgets}
+                onShowToast={showToast}
               />
             }
           />
@@ -514,6 +548,8 @@ function App() {
                 monthlyBudget={budget}
                 setMonthlyBudget={setBudget}
                 recurringExpenses={recurringExpenses}
+                categoryBudgets={categoryBudgets}
+                setCategoryBudgets={setCategoryBudgets}
                 setExpenses={setExpenses}
                 setCategories={setCategories}
                 setTheme={setTheme}
